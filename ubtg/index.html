@@ -9,7 +9,7 @@
   <!-- Шрифты Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -181,7 +181,7 @@
 
       <div class="killer-grid">
         <!-- Карточка 1: Nekospy (Шпион) -->
-        <div class="killer-card highlight-glow">
+        <div class="killer-card highlight-glow" data-module="nekospy">
           <div class="killer-card-top">
             <span class="killer-badge fire">🔥 Хит #1: Nekospy</span>
             <span class="killer-cmd-tag">.onetime | .pmspy</span>
@@ -200,6 +200,11 @@
               <span><strong>Лог изменений:</strong> Увидишь, что собеседник стёр или переписал в ЛС</span>
             </div>
           </div>
+          <button class="killer-demo-btn" data-open-module="nekospy" title="Посмотреть живой пример работы">
+            <span class="demo-play-pulse">▶</span>
+            <span>Посмотреть живое демо работы</span>
+            <span class="demo-arrow">→</span>
+          </button>
           <div class="killer-install-box">
             <div>
               <span class="killer-install-lbl">Установка через установщик:</span>
@@ -210,7 +215,7 @@
         </div>
 
         <!-- Карточка 2: Google Gemini AI (Нейросеть) -->
-        <div class="killer-card highlight-glow ai-glow">
+        <div class="killer-card highlight-glow ai-glow" data-module="gemini">
           <div class="killer-card-top">
             <span class="killer-badge ai">🧠 Хит #2: Gemini AI</span>
             <span class="killer-cmd-tag">.gemini | .ai</span>
@@ -229,6 +234,11 @@
               <span><strong>Память и характер:</strong> Контекст диалога, переключение моделей и системные правила (.gemini_rules)</span>
             </div>
           </div>
+          <button class="killer-demo-btn" data-open-module="gemini" title="Посмотреть живой пример работы">
+            <span class="demo-play-pulse">▶</span>
+            <span>Посмотреть живое демо работы</span>
+            <span class="demo-arrow">→</span>
+          </button>
           <div class="killer-install-box">
             <div>
               <span class="killer-install-lbl">Установка через установщик:</span>
@@ -238,8 +248,46 @@
           </div>
         </div>
 
-        <!-- Карточка 3: TicTacToe -->
-        <div class="killer-card">
+        <!-- Карточка 3: YaMusic (Яндекс.Музыка) -->
+        <div class="killer-card highlight-glow music-glow" data-module="yamusic">
+          <div class="killer-card-top">
+            <span class="killer-badge music">🎵 Хит #3: Яндекс.Музыка</span>
+            <span class="killer-cmd-tag">.ynow | .ybio | .ynowt</span>
+          </div>
+          <h3>🎧 Интеграция с Яндекс.Музыкой и генерация баннеров</h3>
+          <p>
+            Слушаешь треки в Яндекс.Музыке? Твой юзербот синхронизируется с твоим аккаунтом: генерирует <strong>ультра-детализированные баннеры играющего трека</strong> (1920x768) с обложкой и таймлайном, в реальном времени <strong>транслирует музыку в твой био-статус Telegram</strong> (<code>.ybio</code>), моментально скачивает MP3 прямо в чат (<code>.ynowt</code>) и ставит лайки в один клик!
+          </p>
+          <div class="killer-preview">
+            <div class="killer-preview-item">
+              <span class="p-icon">🖼️</span>
+              <span><strong>Умный баннер:</strong> Обложка, статус трека, громкость, устройство и таймкод (.ynow)</span>
+            </div>
+            <div class="killer-preview-item">
+              <span class="p-icon">🔄</span>
+              <span><strong>Живое автобио:</strong> Фоновое обновление статуса профиля каждые 30 секунд (.ybio)</span>
+            </div>
+            <div class="killer-preview-item">
+              <span class="p-icon">📥</span>
+              <span><strong>Скачивание & Лайки:</strong> Мгновенная загрузка MP3 в чат (.ynowt) и лайк трека (.ylike)</span>
+            </div>
+          </div>
+          <button class="killer-demo-btn" data-open-module="yamusic" title="Посмотреть живой пример работы">
+            <span class="demo-play-pulse">▶</span>
+            <span>Посмотреть живое демо работы</span>
+            <span class="demo-arrow">→</span>
+          </button>
+          <div class="killer-install-box">
+            <div>
+              <span class="killer-install-lbl">Установка через установщик:</span>
+              <code>.ghinstall yamusic</code>
+            </div>
+            <button class="copy-btn" data-copy=".ghinstall yamusic" title="Скопировать команду установки">📋</button>
+          </div>
+        </div>
+
+        <!-- Карточка 4: TicTacToe -->
+        <div class="killer-card" data-module="tictactoe">
           <div class="killer-card-top">
             <span class="killer-badge game">🎮 Игры в чате</span>
             <span class="killer-cmd-tag">.ttt</span>
@@ -258,6 +306,11 @@
               <span><strong>Умный ИИ:</strong> Бот блокирует победные ходы и играет на победу</span>
             </div>
           </div>
+          <button class="killer-demo-btn" data-open-module="tictactoe" title="Посмотреть живой пример работы">
+            <span class="demo-play-pulse">▶</span>
+            <span>Посмотреть живое демо работы</span>
+            <span class="demo-arrow">→</span>
+          </button>
           <div class="killer-install-box">
             <div>
               <span class="killer-install-lbl">Установка через установщик:</span>
@@ -267,8 +320,8 @@
           </div>
         </div>
 
-        <!-- Карточка 3: AFK 2.0 -->
-        <div class="killer-card">
+        <!-- Карточка 4: AFK 2.0 -->
+        <div class="killer-card" data-module="afk">
           <div class="killer-card-top">
             <span class="killer-badge auto">💤 Автоматизация</span>
             <span class="killer-cmd-tag">.afk [причина]</span>
@@ -287,6 +340,11 @@
               <span><strong>Локальный AFK:</strong> Команда <code>.afkhere</code> для конкретного чата</span>
             </div>
           </div>
+          <button class="killer-demo-btn" data-open-module="afk" title="Посмотреть живой пример работы">
+            <span class="demo-play-pulse">▶</span>
+            <span>Посмотреть живое демо работы</span>
+            <span class="demo-arrow">→</span>
+          </button>
           <div class="killer-install-box">
             <div>
               <span class="killer-install-lbl">Установка через установщик:</span>
@@ -296,8 +354,8 @@
           </div>
         </div>
 
-        <!-- Карточка 4: Chat Manager & Delete Mute -->
-        <div class="killer-card">
+        <!-- Карточка 5: Chat Manager & Delete Mute -->
+        <div class="killer-card" data-module="chat_manager">
           <div class="killer-card-top">
             <span class="killer-badge mod">🛡️ Супер-Админ</span>
             <span class="killer-cmd-tag">.mute | .warn | .dmute</span>
@@ -316,6 +374,11 @@
               <span><strong>Purge:</strong> Мгновенное удаление сотен сообщений без следов</span>
             </div>
           </div>
+          <button class="killer-demo-btn" data-open-module="chat_manager" title="Посмотреть живой пример работы">
+            <span class="demo-play-pulse">▶</span>
+            <span>Посмотреть живое демо работы</span>
+            <span class="demo-arrow">→</span>
+          </button>
           <div class="killer-install-box">
             <div>
               <span class="killer-install-lbl">Установка через установщик:</span>
@@ -325,8 +388,8 @@
           </div>
         </div>
 
-        <!-- Карточка 5: Auto Farm -->
-        <div class="killer-card">
+        <!-- Карточка 6: Auto Farm -->
+        <div class="killer-card" data-module="auto_farm">
           <div class="killer-card-top">
             <span class="killer-badge farm">🌾 Автофарм 24/7</span>
             <span class="killer-cmd-tag">.farm on | .farm status</span>
@@ -345,6 +408,11 @@
               <span><strong>Любой чат:</strong> Работает с публичными и приватными ботами</span>
             </div>
           </div>
+          <button class="killer-demo-btn" data-open-module="auto_farm" title="Посмотреть живой пример работы">
+            <span class="demo-play-pulse">▶</span>
+            <span>Посмотреть живое демо работы</span>
+            <span class="demo-arrow">→</span>
+          </button>
           <div class="killer-install-box">
             <div>
               <span class="killer-install-lbl">Установка через установщик:</span>
@@ -354,8 +422,8 @@
           </div>
         </div>
 
-        <!-- Карточка 6: Compliments & Fun -->
-        <div class="killer-card">
+        <!-- Карточка 7: Compliments & Fun -->
+        <div class="killer-card" data-module="compliments">
           <div class="killer-card-top">
             <span class="killer-badge fun">✨ Фан & Романтика</span>
             <span class="killer-cmd-tag">.ily | .cgirl | .uwu</span>
@@ -374,6 +442,11 @@
               <span><strong>TrashGuy:</strong> Анимированный человечек выбрасывает мусор</span>
             </div>
           </div>
+          <button class="killer-demo-btn" data-open-module="compliments" title="Посмотреть живой пример работы">
+            <span class="demo-play-pulse">▶</span>
+            <span>Посмотреть живое демо работы</span>
+            <span class="demo-arrow">→</span>
+          </button>
           <div class="killer-install-box">
             <div>
               <span class="killer-install-lbl">Установка через установщик:</span>
@@ -837,6 +910,7 @@ python3 userbot.py</code></pre>
           <div class="cmd-chips">
             <button class="chip-btn active" data-cmd=".onetime">🔥 .onetime (Шпион)</button>
             <button class="chip-btn" data-cmd=".gemini Расскажи интересный факт о космосе">🧠 .gemini (ИИ)</button>
+            <button class="chip-btn" data-cmd=".ynow">🎵 .ynow (Музыка)</button>
             <button class="chip-btn" data-cmd=".ttt">🎮 .ttt (Крестики-Нолики)</button>
             <button class="chip-btn" data-cmd=".afk Отошел выпить кофе">💤 .afk (Автоответ)</button>
             <button class="chip-btn" data-cmd=".cgirl Алина">✨ .cgirl (Комплимент)</button>
@@ -1020,6 +1094,7 @@ python3 userbot.py</code></pre>
         <div class="category-filters">
           <button class="filter-btn active" data-filter="all">Все команды</button>
           <button class="filter-btn" data-filter="top">🔥 Топ модули</button>
+          <button class="filter-btn" data-filter="music">🎵 Музыка</button>
           <button class="filter-btn" data-filter="moderation">🛡️ Модерация</button>
           <button class="filter-btn" data-filter="fun">✨ Фан и романтика</button>
           <button class="filter-btn" data-filter="main">Базовые</button>
@@ -1209,6 +1284,122 @@ python3 userbot.py</code></pre>
       </div>
     </div>
   </footer>
+
+  <!-- Модальное окно с интерактивным превью работы модулей (Module Preview Modal) -->
+  <div id="modulePreviewModal" class="mod-modal-overlay" aria-hidden="true">
+    <div class="mod-modal-backdrop" id="modModalBackdrop"></div>
+    <div class="mod-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modModalTitle">
+      
+      <!-- Шапка модального окна -->
+      <div class="mod-modal-header">
+        <div class="mod-header-meta">
+          <div class="mod-header-icon" id="modHeaderIcon">🔥</div>
+          <div class="mod-header-text">
+            <div class="mod-header-badges">
+              <span class="mod-badge" id="modBadgeCategory">Хит #1</span>
+              <span class="mod-src-badge" id="modSrcFile">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                <code id="modSrcFileName">modules/nekospy.py</code>
+              </span>
+            </div>
+            <h2 class="mod-modal-title" id="modModalTitle">Nekospy</h2>
+          </div>
+        </div>
+        <div class="mod-header-actions">
+          <button class="mod-install-copy-btn copy-btn" id="modInstallBtn" data-copy=".ghinstall nekospy" title="Скопировать команду установки">
+            <span class="btn-copy-icon">📋</span>
+            <span id="modInstallCmdText">.ghinstall nekospy</span>
+          </button>
+          <button class="mod-close-btn" id="modCloseBtn" aria-label="Закрыть окно">✕</button>
+        </div>
+      </div>
+
+      <!-- Вкладки сценариев демонстрации (Tabs) -->
+      <div class="mod-tabs-wrapper" id="modTabsWrapper">
+        <div class="mod-tabs-list" id="modTabsList">
+          <!-- Заполняется динамически через JS под выбранный модуль -->
+        </div>
+      </div>
+
+      <!-- Панель управления плеером симуляции -->
+      <div class="mod-player-bar">
+        <div class="mod-player-controls">
+          <button class="mod-player-btn" id="modPlayPauseBtn" title="Пауза / Продолжить">
+            <span id="modPlayPauseIcon">⏸</span>
+            <span id="modPlayPauseText">Пауза</span>
+          </button>
+          <button class="mod-player-btn" id="modRestartBtn" title="Начать сначала">
+            <span>🔄</span>
+            <span>Заново</span>
+          </button>
+        </div>
+        <div class="mod-player-progress-wrap">
+          <div class="mod-step-desc" id="modStepDesc">Шаг 1 из 3: Отправка сообщения...</div>
+          <div class="mod-progress-track">
+            <div class="mod-progress-bar" id="modProgressBar" style="width: 33%;"></div>
+          </div>
+        </div>
+        <div class="mod-step-counter" id="modStepCounter">1 / 3</div>
+      </div>
+
+      <!-- Область симуляции Telegram чата -->
+      <div class="mod-chat-container">
+        <div class="mod-tg-window">
+          <!-- Шапка чата -->
+          <div class="mod-tg-header">
+            <div class="mod-tg-avatar" id="modTgAvatar">🌸</div>
+            <div class="mod-tg-chat-info">
+              <div class="mod-tg-chat-name" id="modTgChatName">Аня</div>
+              <div class="mod-tg-chat-status" id="modTgChatStatus">онлайн</div>
+            </div>
+            <div class="mod-tg-chat-tag" id="modTgChatTag">Личные сообщения</div>
+          </div>
+
+          <!-- Тело сообщений -->
+          <div class="mod-tg-body" id="modTgChatBody">
+            <!-- Сообщения симуляции генерируются JS -->
+          </div>
+
+          <!-- Нижняя статусная панель -->
+          <div class="mod-tg-footer">
+            <span class="mod-tg-live-dot"></span>
+            <span class="mod-tg-footer-hint" id="modTgFooterHint">⚡ Живая демонстрация работы юзербота в Telegram</span>
+          </div>
+        </div>
+
+        <!-- Понятное описание происходящего для пользователя -->
+        <div class="mod-code-inspector">
+          <div class="inspector-header">
+            <span class="inspector-pulse"></span>
+            <span class="inspector-title">💡 Что сейчас происходит</span>
+            <span class="inspector-file" id="modInspectorFile">modules/nekospy.py</span>
+          </div>
+          <div class="inspector-body" id="modInspectorBody">
+            <!-- Текст объяснения текущего шага -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Справочная нижняя панель модуля -->
+      <div class="mod-info-bar">
+        <div class="mod-info-item">
+          <span class="info-lbl">Команды модуля:</span>
+          <code class="info-val" id="modInfoCmds">.onetime, .pmspy, .pmmedia, .onetimedump</code>
+        </div>
+        <div class="mod-info-item">
+          <span class="info-lbl">Настройки (.cfg):</span>
+          <code class="info-val" id="modInfoConfig">dump_chat: "me", track_pm: true</code>
+        </div>
+        <div class="mod-info-item mod-info-install">
+          <span class="info-lbl">Быстрая установка:</span>
+          <button class="mod-btn-quick-install copy-btn" id="modQuickInstallBtn" data-copy=".ghinstall nekospy">
+            <code>.ghinstall <span id="modQuickInstallName">nekospy</span></code> 📋
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
 
   <!-- Всплывающее уведомление о копировании (Toast) -->
   <div class="copy-toast" id="copyToast">Команда скопирована в буфер обмена!</div>
