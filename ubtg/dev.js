@@ -12,10 +12,17 @@ document.addEventListener('DOMContentLoaded', () => {
 function initDevCopyButtons() {
   document.querySelectorAll('.dev-copy-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      const text = btn.getAttribute('data-copy');
+      let text = btn.getAttribute('data-copy');
+      if (!text) {
+        const block = btn.closest('.dev-code-block');
+        if (block) {
+          const codeEl = block.querySelector('pre code');
+          if (codeEl) text = codeEl.textContent;
+        }
+      }
       if (!text) return;
 
-      navigator.clipboard.writeText(text).then(() => {
+      navigator.clipboard.writeText(text.trim()).then(() => {
         showDevToast('Код скопирован в буфер обмена!');
         const origText = btn.textContent;
         btn.textContent = '✓ Скопировано';

@@ -331,9 +331,59 @@ const COMMANDS_DATA = [
     category: "modules",
     categoryName: "Модули и магазин",
     badgeClass: "badge-modules",
-    desc: "Быстрая установка модуля из официального репозитория по названию. Автоматически скачивает нужные библиотеки.",
-    usage: ".ghinstall <имя_модуля>",
-    example: ".ghinstall weather"
+    desc: "Быстрая установка модуля из официального репозитория по названию. Автоматически скачивает нужные библиотеки, поддерживает флаги -b (PEP 668) и -p (прокси).",
+    usage: ".ghinstall <имя_модуля> [-b] [-p]",
+    example: ".ghinstall gemini -p"
+  },
+  {
+    name: ".install",
+    aliases: [".in"],
+    category: "modules",
+    categoryName: "Модули и магазин",
+    badgeClass: "badge-modules",
+    desc: "Установка модуля из прикрепленного .py файла в ответе на сообщение. Автоматически находит зависимости и запрашивает права на прокси.",
+    usage: ".install [-b] [-p] (в ответ на файл)",
+    example: ".install -b"
+  },
+  {
+    name: ".uninstall",
+    aliases: [".un"],
+    category: "modules",
+    categoryName: "Модули и магазин",
+    badgeClass: "badge-modules",
+    desc: "Безопасное удаление стороннего модуля из папки modules/. Системные модули надежно защищены от удаления.",
+    usage: ".uninstall <имя_модуля>",
+    example: ".uninstall spam"
+  },
+  {
+    name: ".proxy",
+    aliases: [".proxymods", ".modproxy"],
+    category: "system",
+    categoryName: "Система & Сеть",
+    badgeClass: "badge-system",
+    desc: "Интерактивное меню управления сетевыми прокси: переключение маршрутов для модулей, проверка пинга и добавление независимых серверов.",
+    usage: ".proxy",
+    example: ".proxy"
+  },
+  {
+    name: ".proxy ping",
+    aliases: [],
+    category: "system",
+    categoryName: "Система & Сеть",
+    badgeClass: "badge-system",
+    desc: "Проверяет задержку подключения (пинг в мс) и внешний IP-адрес для системного или указанного прокси.",
+    usage: ".proxy ping [алиас | url]",
+    example: ".proxy ping"
+  },
+  {
+    name: ".proxy route",
+    aliases: [".proxy on", ".proxy off"],
+    category: "system",
+    categoryName: "Система & Сеть",
+    badgeClass: "badge-system",
+    desc: "Назначает маршрут для модуля: core (прокси ядра), off (прямое соединение без прокси) или алиас пользовательского сервера.",
+    usage: ".proxy route <модуль> <core | off | алиас>",
+    example: ".proxy route gemini core"
   },
   {
     name: ".cfg list",

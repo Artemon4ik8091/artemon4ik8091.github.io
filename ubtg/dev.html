@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UBTG Developer Docs — Документация и Вики для разработчиков модулей</title>
-  <meta name="description" content="Полная техническая документация и руководство по созданию модулей для Telegram юзербота UBTG. API ядра, Telethon, Inline-кнопки, фоновые задачи, конфиги и примеры." />
+  <title>UBTG Developer Docs — Руководство по созданию модулей для Юзербота</title>
+  <meta name="description" content="Полная техническая документация и руководство по созданию модулей для Telegram юзербота UBTG. Архитектура, API ядра, Telethon, сетевой прокси, PEP 668, Inline-кнопки, фоновые задачи, конфиги и примеры." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,16 +24,17 @@
         <div class="dev-divider">/</div>
         <div class="dev-brand">
           <span class="dev-logo-badge">DEV WIKI</span>
-          <span class="dev-logo-title">UBTG Core & Plugin API</span>
+          <span class="dev-logo-title">UBTG Core &amp; Plugin API</span>
         </div>
       </div>
 
       <div class="dev-header-right">
-        <a href="https://github.com/Artemon4ik8091/userbot-tg" target="_blank" rel="noopener" class="dev-header-btn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+        <a href="https://gitea.com/aswer/userbot-tg" target="_blank" rel="noopener" class="dev-header-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
           </svg>
-          <span>GitHub</span>
+          <span>Gitea (Ядро)</span>
         </a>
         <a href="https://gitea.com/aswer/ubtg-repo" target="_blank" rel="noopener" class="dev-header-btn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -63,27 +64,36 @@
 
       <nav class="dev-nav">
         <div class="dev-nav-section">
-          <div class="dev-nav-title">Введение & Архитектура</div>
-          <a href="#arch" class="dev-nav-link active">1. Структура и файлы</a>
-          <a href="#lifecycle" class="dev-nav-link">2. Жизненный цикл ядра</a>
+          <div class="dev-nav-title">Основы &amp; Архитектура</div>
+          <a href="#arch" class="dev-nav-link active">1. Архитектура и файлы</a>
+          <a href="#meta" class="dev-nav-link">2. Структура и Метаданные</a>
+          <a href="#commands" class="dev-nav-link">3. Создание команд (@register_cmd)</a>
         </div>
 
         <div class="dev-nav-section">
-          <div class="dev-nav-title">Разработка модулей</div>
-          <a href="#meta" class="dev-nav-link">3. Метаданные (set_module_meta)</a>
-          <a href="#commands" class="dev-nav-link">4. Создание команд (@register_cmd)</a>
-          <a href="#requires" class="dev-nav-link">5. Авто-установка зависимостей</a>
-          <a href="#inline-api" class="dev-nav-link">6. Inline API и кнопки бота</a>
-          <a href="#background" class="dev-nav-link">7. Фоновые таски (@register_bg)</a>
-          <a href="#config" class="dev-nav-link">8. Система Global_config</a>
+          <div class="dev-nav-title">Зависимости &amp; Сеть</div>
+          <a href="#requires" class="dev-nav-link">4. Зависимости и PEP 668</a>
+          <a href="#proxy" class="dev-nav-link">5. Сетевой прокси (Proxy System)</a>
         </div>
 
         <div class="dev-nav-section">
-          <div class="dev-nav-title">Продвинутый API</div>
-          <a href="#telethon-ref" class="dev-nav-link">9. Telethon Cheat Sheet</a>
-          <a href="#restart-api" class="dev-nav-link">10. Рестарт с контекстом</a>
-          <a href="#flood-limit" class="dev-nav-link">11. Rate Limiter и Защита</a>
-          <a href="#examples" class="dev-nav-link">12. Полный пример плагина</a>
+          <div class="dev-nav-title">Фоновые задачи &amp; Конфиг</div>
+          <a href="#background" class="dev-nav-link">6. Фоновые задачи (@register_bg)</a>
+          <a href="#config" class="dev-nav-link">7. Конфигурация (Global_config)</a>
+        </div>
+
+        <div class="dev-nav-section">
+          <div class="dev-nav-title">Telethon &amp; Безопасность</div>
+          <a href="#telethon-ref" class="dev-nav-link">8. Шпаргалка по Telethon</a>
+          <a href="#rules" class="dev-nav-link">9. Правила и частые ошибки</a>
+        </div>
+
+        <div class="dev-nav-section">
+          <div class="dev-nav-title">Бот ядра &amp; Инлайн API</div>
+          <a href="#inline-api" class="dev-nav-link">10. Бот ядра и Inline API</a>
+          <a href="#example-counter" class="dev-nav-link" style="padding-left: 20px; font-size: 0.83rem;">↳ Пример: Инлайн-Счетчик</a>
+          <a href="#restart-api" class="dev-nav-link">11. Рестарт (restart_userbot)</a>
+          <a href="#flood-limit" class="dev-nav-link">12. Защита от спамбана</a>
         </div>
       </nav>
     </aside>
@@ -91,18 +101,20 @@
     <!-- Основной контент Вики -->
     <main class="dev-content">
       <div class="dev-article-header">
-        <div class="dev-article-badge">UBTG Plugin API v2.0</div>
-        <h1 class="dev-article-title">Руководство разработчика модулей</h1>
+        <div class="dev-article-badge">UBTG Plugin API v2.5</div>
+        <h1 class="dev-article-title">🛠 Руководство по созданию модулей для Юзербота</h1>
         <p class="dev-article-subtitle">
-          Архитектура UBTG построена на независимых плагинах. Вам <b>никогда не требуется модифицировать ядро (userbot.py)</b>. 
-          Создайте файл <code>.py</code>, используйте реестр <code>registry.py</code>, и установщик автоматически подхватит его, скачав все нужные зависимости.
+          Добро пожаловать в документацию для разработчиков! Архитектура нашего юзербота построена на плагинах. 
+          Вам <b>никогда не нужно редактировать ядро (userbot.py)</b>, чтобы добавить новую функцию. 
+          Достаточно создать новый файл <code>.py</code> в нужной папке, и бот автоматически подхватит его, 
+          а встроенный установщик сам скачает нужные библиотеки.
         </p>
       </div>
 
       <!-- Раздел 1: Архитектура -->
       <section id="arch" class="dev-section">
         <h2>1. Архитектура и расположение файлов</h2>
-        <p>Модули и компоненты юзербота разделены по директориям в зависимости от их назначения:</p>
+        <p>Модули в юзерботе разделены по папкам в зависимости от их назначения:</p>
 
         <div class="dev-table-wrapper">
           <table class="dev-table">
@@ -110,29 +122,29 @@
               <tr>
                 <th>Директория / Файл</th>
                 <th>Назначение</th>
-                <th>Особенности</th>
+                <th>Особенности и статус</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><code>modules/</code></td>
                 <td>Пользовательские модули</td>
-                <td>Устанавливаются через <code>.install</code> или <code>.ghinstall</code>. Можно свободно удалять через <code>.uninstall</code>.</td>
+                <td>Сюда устанавливаются все сторонние плагины командой <code>.install</code> (из файла) или <code>.ghinstall</code> (из репозитория). Их можно свободно удалять через <code>.uninstall</code>.</td>
               </tr>
               <tr>
                 <td><code>system_modules/</code></td>
                 <td>Системные модули ядра 🔒</td>
-                <td>Любой файл в этой папке автоматически помечается <code>system=True</code>. Защищен от удаления пользователем.</td>
+                <td>Ядро команд, справка, установщики, настройки, обновление. <b>Фича ядра:</b> любой файл, помещенный в эту папку, автоматически получает статус «системного». Такие модули защищены от случайного удаления через <code>.uninstall</code>, а в команде <code>.help</code> помечаются иконкой 🔒.</td>
               </tr>
               <tr>
                 <td><code>init_modules/</code></td>
                 <td>Pre-Auth модули инициализации</td>
-                <td>Выполняются до авторизации Telegram клиента (веб-мастер авторизации QR/Web, настройка прокси).</td>
+                <td>Мастер авторизации QR/Web, первоначальная настройка сети и прокси. Выполняются до авторизации клиента Telegram.</td>
               </tr>
               <tr>
                 <td><code>registry.py</code></td>
                 <td>Центральный реестр модулей</td>
-                <td>Экспортирует декораторы <code>@register_cmd</code>, <code>@register_bg</code>, <code>@register_callback</code>, функции <code>send_inline</code>, <code>get_config</code>.</td>
+                <td>Экспортирует декораторы <code>@register_cmd</code>, <code>@register_bg</code>, <code>@register_callback</code>, функции <code>send_inline</code>, <code>get_config</code>, <code>restart_userbot</code> и Proxy API.</td>
               </tr>
             </tbody>
           </table>
@@ -140,52 +152,67 @@
 
         <div class="dev-callout dev-callout-info">
           <div class="callout-title">💡 Режим хостинга (--host)</div>
-          <p>При запуске с флагом <code>--host</code> юзербот в целях безопасности отключает модули локального терминала (<code>terminal.py</code>) и ручного установщика файлов.</p>
+          <p>
+            При запуске с флагом <code>--host</code> юзербот в целях безопасности:
+          </p>
+          <ul class="dev-bullet-list" style="margin-top: 8px; margin-bottom: 0;">
+            <li>Отключает модули терминала (<code>terminal.py</code>) и локального установщика (<code>installer.py</code>).</li>
+            <li><b>Защищает системный прокси от изменений:</b> Запрещает изменение или сброс адреса прокси ядра (<code>.proxy set</code>, <code>.proxy clear</code>, <code>.cfg set proxy_manager core_proxy ...</code>). При этом управление индивидуальными разрешениями модулей (<code>.proxy on/off</code>) и добавление пользовательских серверов (<code>.proxy add</code>) остаётся полностью доступным!</li>
+          </ul>
+        </div>
+
+        <div id="lifecycle">
+          <h3>Жизненный цикл ядра юзербота</h3>
+          <ol class="dev-styled-list">
+            <li><strong>Pre-Auth Wizard:</strong> Сбор конфигурации через Веб-интерфейс или консоль (API ID/Hash, QR-логин).</li>
+            <li><strong>Инициализация Telethon:</strong> Подключение сессии к серверам Telegram и запуск асинхронного Event Loop.</li>
+            <li><strong>Инициализация Telegram-бота ядра:</strong> Автоматическое создание/проверка ассистента через <code>@BotFather</code>, включение Inline-режима и рукопожатие <code>/start</code>.</li>
+            <li><strong>Динамическая загрузка плагинов:</strong> Сканирование <code>system_modules/</code> и <code>modules/</code>, валидация синтаксиса, нормализация имен и регистрация команд в реестре.</li>
+            <li><strong>Запуск фоновых тасок:</strong> Старт всех корутин, зарегистрированных через декоратор <code>@register_bg()</code>.</li>
+          </ol>
         </div>
       </section>
 
-      <!-- Раздел 2: Жизненный цикл -->
-      <section id="lifecycle" class="dev-section">
-        <h2>2. Жизненный цикл ядра</h2>
-        <ol class="dev-styled-list">
-          <li><strong>Pre-Auth Wizard:</strong> Сбор конфигурации через Веб-интерфейс или консоль (API ID/Hash, QR-логин).</li>
-          <li><strong>Инициализация Telethon:</strong> Авторизация в Telegram и запуск фонового Event Loop.</li>
-          <li><strong>Инициализация встроенного Telegram-бота:</strong> Создание бота через <code>@BotFather</code>, включение Inline-режима и сохранение токена в <code>core_conf.json</code>.</li>
-          <li><strong>Динамическая загрузка плагинов:</strong> Сканирование <code>system_modules/</code> и <code>modules/</code>, валидация синтаксиса и регистрация команд.</li>
-          <li><strong>Запуск фоновых тасок:</strong> Старт всех корутин, зарегистрированных через <code>@register_bg()</code>.</li>
-        </ol>
-      </section>
-
-      <!-- Раздел 3: Метаданные -->
+      <!-- Раздел 2: Метаданные -->
       <section id="meta" class="dev-section">
-        <h2>3. Метаданные модуля (set_module_meta)</h2>
-        <p>Для корректного отображения в команде <code>.help</code> и управления правами модуль должен задать метаданные в начале файла:</p>
+        <h2>2. Базовая структура и Метаданные</h2>
+        <p>
+          Каждый модуль взаимодействует с ядром через файл <code>registry.py</code>. 
+          В начале файла рекомендуется задавать метаданные, чтобы в команде <code>.help</code> модуль выглядел информативно и аккуратно.
+        </p>
 
+        <h3>Минимальный шаблон модуля:</h3>
         <div class="dev-code-block">
           <div class="dev-code-header">
             <span class="code-badge">python</span>
-            <button class="dev-copy-btn" data-copy="from registry import set_module_meta, register_cmd
-
-set_module_meta(
-    name=&quot;Мой Модуль&quot;,
-    desc=&quot;Описание функций плагина для справки .help&quot;,
-    system=False  # True защитит модуль от удаления через .uninstall
-)">Скопировать</button>
+            <button class="dev-copy-btn">Скопировать</button>
           </div>
-          <pre><code><span class="kw">from</span> registry <span class="kw">import</span> set_module_meta, register_cmd
+          <pre><code><span class="kw">from</span> registry <span class="kw">import</span> register_cmd, set_module_meta
 
+<span class="cmt"># 1. Задаем метаданные: Имя, Описание, Статус</span>
+<span class="cmt"># Если system=True, модуль нельзя будет удалить через .uninstall (даже если он в папке modules)</span>
 set_module_meta(
     name=<span class="str">"Мой Модуль"</span>,
-    desc=<span class="str">"Описание функций плагина для справки .help"</span>,
-    system=<span class="kw">False</span>  <span class="cmt"># True защитит модуль от удаления через .uninstall</span>
-)</code></pre>
+    desc=<span class="str">"Описание того, что делает этот модуль"</span>,
+    system=<span class="kw">False</span>
+)
+
+<span class="cmt"># 2. Далее идет код команд и фоновых процессов...</span></code></pre>
+        </div>
+
+        <div class="dev-callout dev-callout-warning">
+          <div class="callout-title">📌 Резервное имя модуля</div>
+          <p>Если в файле не вызвать <code>set_module_meta</code>, ядро само создаст имя по умолчанию, взяв название <code>.py</code> файла с заглавной буквы, но описание в справке будет <i>"Описания не найдено"</i>.</p>
         </div>
       </section>
 
-      <!-- Раздел 4: Создание команд -->
+      <!-- Раздел 3: Создание команд -->
       <section id="commands" class="dev-section">
-        <h2>4. Создание команд (@register_cmd)</h2>
-        <p>Команды вызываются префиксом <code>.</code> (точка). Функция команды <b>обязательно</b> должна быть асинхронной (<code>async def</code>) и принимать ровно 3 аргумента:</p>
+        <h2>3. Создание команд (@register_cmd)</h2>
+        <p>Команды вызываются префиксом <code>.</code> (точка). Для регистрации функции в реестре используется декоратор <code>@register_cmd</code>.</p>
+
+        <h3>Сигнатура функции команды</h3>
+        <p>Функция <b>обязательно</b> должна быть асинхронной (<code>async def</code>) и принимать ровно 3 аргумента:</p>
 
         <div class="dev-table-wrapper">
           <table class="dev-table">
@@ -200,406 +227,656 @@ set_module_meta(
               <tr>
                 <td><code>client</code></td>
                 <td><code>TelegramClient</code></td>
-                <td>Экземпляр клиента Telethon. Доступ ко всем методам API Telegram.</td>
+                <td>Экземпляр клиента Telethon. Дает полный доступ ко всем методам Telegram API от вашего лица.</td>
               </tr>
               <tr>
                 <td><code>event</code></td>
                 <td><code>events.NewMessage.Event</code></td>
-                <td>Событие вашего отправленного сообщения.</td>
+                <td>Объект события сообщения (ваше отправленное исходящее сообщение с командой).</td>
               </tr>
               <tr>
                 <td><code>args</code></td>
                 <td><code>str</code></td>
-                <td>Строка текста, переданная после команды (без префикса и имени команды).</td>
+                <td>Строка текста, написанная <i>после</i> команды. Если аргументов нет, передается пустая строка <code>""</code>.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
+        <h3>Пример команды:</h3>
         <div class="dev-code-block">
           <div class="dev-code-header">
             <span class="code-badge">python</span>
-            <button class="dev-copy-btn" data-copy="@register_cmd(&quot;say&quot;, desc=&quot;Печатает текст от твоего имени. Юзай: .say &lt;текст&gt;&quot;)
-async def say_cmd(client, event, args):
-    if not args:
-        return await event.edit(&quot;❌ Укажи текст: `.say Привет`&quot;)
-    
-    # event.edit() заменяет текст команды
-    await event.edit(f&quot;🗣 {args}&quot;)">Скопировать</button>
+            <button class="dev-copy-btn">Скопировать</button>
           </div>
-          <pre><code><span class="dec">@register_cmd</span>(<span class="str">"say"</span>, desc=<span class="str">"Печатает текст от твоего имени. Юзай: .say &lt;текст&gt;"</span>)
+          <pre><code><span class="kw">from</span> registry <span class="kw">import</span> register_cmd, set_module_meta
+
+set_module_meta(<span class="str">"Утилиты"</span>, <span class="str">"Базовые утилиты"</span>)
+
+<span class="dec">@register_cmd</span>(<span class="str">"say"</span>, desc=<span class="str">"Печатает текст от твоего имени. Юзай: .say &lt;текст&gt;"</span>)
 <span class="kw">async def</span> <span class="fn">say_cmd</span>(client, event, args):
+    <span class="cmt"># Проверка на наличие переданных аргументов</span>
     <span class="kw">if not</span> args:
         <span class="kw">return await</span> event.edit(<span class="str">"❌ Укажи текст: `.say Привет`"</span>)
     
-    <span class="cmt"># event.edit() редактирует исходное сообщение</span>
+    <span class="cmt"># event.edit() редактирует исходное сообщение (где вы написали .say)</span>
     <span class="kw">await</span> event.edit(<span class="str">f"🗣 {args}"</span>)</code></pre>
         </div>
       </section>
 
-      <!-- Раздел 5: Авто-установка зависимостей -->
+      <!-- Раздел 4: Зависимости и PEP 668 -->
       <section id="requires" class="dev-section">
-        <h2>5. Зависимости и автоустановка библиотек</h2>
-        <p>Если вашему модулю требуются сторонние пакеты PyPI (например <code>requests</code>, <code>Pillow</code>, <code>aiohttp</code>), укажите в начале файла специальную директиву:</p>
+        <h2>4. Зависимости и автоустановка библиотек (ВАЖНО!)</h2>
+        <p>
+          Наш установщик (<code>installer.py</code> и <code>gh_installer.py</code>) полностью автономен. 
+          Если вашему модулю нужны сторонние библиотеки (например, <code>requests</code> или <code>Pillow</code>), вам <b>не нужно</b> просить пользователя устанавливать их вручную!
+        </p>
+        <p>Достаточно добавить в любом месте файла (желательно в самом начале) специальный комментарий:</p>
 
         <div class="dev-code-block">
           <div class="dev-code-header">
             <span class="code-badge">python</span>
-            <button class="dev-copy-btn" data-copy="# requires: requests pillow bs4">Скопировать</button>
+            <button class="dev-copy-btn">Скопировать</button>
           </div>
           <pre><code><span class="cmt"># requires: requests pillow bs4</span></code></pre>
         </div>
 
-        <p>Встроенный установщик (<code>gh_installer.py</code> / <code>installer.py</code>):</p>
+        <h3>Как работает процесс установки:</h3>
+        <ol class="dev-styled-list">
+          <li>При установке модуля через <code>.install</code> (из файла) или <code>.ghinstall</code> (из репозитория) бот находит строку <code># requires:</code>, автоматически запускает <code>pip install</code> для каждого пакета и валидирует импорт.</li>
+          <li>Во время завершающей инициализации бот выводит статус подготовки (<code>⏳ Подготовка и настройка модуля...</code>).</li>
+          <li>Ядро <b>автоматически бесшовно перезагружает процесс</b>, чтобы применить все изменения в чистом контексте памяти, и после рестарта обновляет исходное сообщение на:<br>
+          <code>✅ Модуль &lt;имя&gt; успешно установлен и готов к работе!</code></li>
+        </ol>
+        <p><i>Также установщик умеет перехватывать <code>ModuleNotFoundError</code> во время импорта и автоматически докачивать недостающие зависимости на лету.</i></p>
+
+        <h3>🛡 Защита PEP 668 (externally-managed-environment):</h3>
+        <p>
+          В современных дистрибутивах Linux (Debian 12+, Ubuntu 23.04+, Arch Linux) стандартный <code>pip</code> блокирует установку пакетов в системное окружение Python без явного флага <code>--break-system-packages</code>.
+        </p>
+        <p>Установщик юзербота полностью готов к этой особенности:</p>
         <ul class="dev-bullet-list">
-          <li>Автоматически парсит комментарий <code># requires:</code>.</li>
-          <li>Вызывает <code>pip install</code> в фоновом подпроцессе.</li>
-          <li>Перехватывает <code>ModuleNotFoundError</code> при динамическом импорте и докачивает недостающие библиотеки на лету.</li>
-          <li>Бесшовно перезагружает ядро для применения в чистом контексте памяти.</li>
+          <li>При обнаружении ошибки PEP 668 бот <b>не падает с ошибкой</b>, а запрашивает подтверждение у пользователя через интерактивные инлайн-кнопки (<code>[✅ Разрешить (--break-system-packages)]</code> / <code>[❌ Отмена]</code>) или текстовую команду (<code>.confirm &lt;id&gt;</code> / <code>.yes &lt;id&gt;</code>).</li>
+          <li>После подтверждения пакеты устанавливаются с безопасным системным флагом, а выбор пользователя запоминается в <code>Global_config.json</code> (<code>pip_manager.allow_break_system_packages = True</code>) — при последующих установках диалог больше не повторяется.</li>
+          <li>
+            <b>CLI-флаг для быстрой установки:</b> Чтобы разрешить установку сразу без интерактивных запросов, укажите флаг <code>-b</code> или <code>--break-system-packages</code>:
+            <div class="dev-code-block" style="margin-top: 10px;">
+              <div class="dev-code-header">
+                <span class="code-badge">команды терминала / чата</span>
+                <button class="dev-copy-btn">Скопировать</button>
+              </div>
+              <pre><code>.ghinstall user/repo/module.py -b
+.install -b   (в ответ на файл)</code></pre>
+            </div>
+          </li>
         </ul>
       </section>
 
-      <!-- Раздел 6: Inline API и Кнопки -->
-      <section id="inline-api" class="dev-section">
-        <h2>6. Разработка с Inline-кнопками ядра</h2>
+      <!-- Раздел 5: Сетевой прокси для модулей (Proxy System) -->
+      <section id="proxy" class="dev-section">
+        <h2>5. Сетевой прокси для модулей (Proxy System)</h2>
         <p>
-          Встроенный Telegram-бот ядра позволяет отправлять сообщения с интерактивными инлайн-кнопками прямо от вашего лица в любые группы и чаты.
+          В юзерботе реализована централизованная модульная система сетевого прокси. 
+          Она решает главную проблему внешних API (таких как Google Gemini, OpenAI, Spotify и др.), доступ к которым может быть заблокирован в регионе сервера или пользователя.
         </p>
+
+        <h3>✨ Концепция Zero Boilerplate (Без костылей в коде!)</h3>
+        <p>Разработчику модуля <b>больше не нужно</b>:</p>
+        <ul class="dev-bullet-list">
+          <li>Писать собственные прокси-коннекторы (<code>aiohttp_socks</code>, <code>ProxyConnector</code>).</li>
+          <li>Создавать кастомные команды настройки прокси (<code>.gemini_proxy</code>, <code>.setproxy</code> и т.д.).</li>
+          <li>Вручную читать <code>Global_config.json</code> для извлечения адреса прокси.</li>
+        </ul>
+        <p>
+          <b>Как это работает:</b> Ядро бота прозрачно перехватывает сетевые вызовы стандартных библиотек (<code>aiohttp</code>, <code>requests</code>, <code>urllib</code>) на уровне сокетов и сессий. 
+          Если пользователь разрешил модулю использование прокси, все исходящие запросы этого модуля <b>автоматически направляются через системный прокси ядра</b>! 
+          Если разрешение не выдано, модуль работает через прямое сетевое подключение без прокси.
+        </p>
+
+        <h3>🏷 Запрос прокси в коде модуля (Директивы метаданных)</h3>
+        <p>Чтобы сообщить установщику и ядру, что модулю желателен или необходим прокси, добавьте в начале файла директиву:</p>
 
         <div class="dev-code-block">
           <div class="dev-code-header">
-            <span class="code-badge">python (Инлайн кнопки)</span>
-            <button class="dev-copy-btn" data-copy="from telethon import Button, errors
-from registry import register_cmd, register_callback, send_inline
-
-@register_cmd(&quot;menu&quot;, desc=&quot;Открыть интерактивное меню&quot;)
-async def menu_cmd(client, event, args):
-    buttons = [
-        [
-            Button.inline(&quot;🔥 Кнопка 1&quot;, b&quot;mymod_btn1&quot;),
-            Button.inline(&quot;⚙️ Кнопка 2&quot;, b&quot;mymod_btn2&quot;)
-        ],
-        [Button.inline(&quot;❌ Закрыть&quot;, b&quot;mymod_close&quot;)]
-    ]
-    
-    await send_inline(
-        client=client,
-        chat_id=event.chat_id,
-        text=&quot;🌟 **Интерактивное меню плагина**\nВыберите действие:&quot;,
-        buttons=buttons,
-        reply_to=event.reply_to_msg_id
-    )
-    await event.delete()
-
-@register_callback(&quot;mymod_btn1&quot;)
-async def on_btn1(event, data):
-    await event.answer(&quot;Нажата кнопка 1!&quot;, alert=True)
-
-@register_callback(&quot;mymod_close&quot;)
-async def on_close(event, data):
-    await event.delete()">Скопировать</button>
+            <span class="code-badge">python</span>
+            <button class="dev-copy-btn">Скопировать</button>
           </div>
-          <pre><code><span class="kw">from</span> telethon <span class="kw">import</span> Button, errors
-<span class="kw">from</span> registry <span class="kw">import</span> register_cmd, register_callback, send_inline
+          <pre><code><span class="cmt"># requires: aiohttp</span>
+<span class="cmt"># proxy: optional</span></code></pre>
+        </div>
 
-<span class="dec">@register_cmd</span>(<span class="str">"menu"</span>, desc=<span class="str">"Открыть интерактивное меню"</span>)
-<span class="kw">async def</span> <span class="fn">menu_cmd</span>(client, event, args):
-    buttons = [
-        [
-            Button.inline(<span class="str">"🔥 Кнопка 1"</span>, <span class="str">b"mymod_btn1"</span>),
-            Button.inline(<span class="str">"⚙️ Кнопка 2"</span>, <span class="str">b"mymod_btn2"</span>)
-        ],
-        [Button.inline(<span class="str">"❌ Закрыть"</span>, <span class="str">b"mymod_close"</span>)]
-    ]
+        <p>Поддерживаемые директивы:</p>
+        <ul class="dev-bullet-list">
+          <li><code># proxy: optional</code> — прокси рекомендуется (например, для обхода региональных блокировок Gemini, Spotify), но модуль может работать и без него.</li>
+          <li><code># proxy: true</code> (или <code>yes</code>, <code>required</code>) / <code># requires_proxy: true</code> — модуль строго требует прокси для нормальной работы.</li>
+        </ul>
+
+        <h3>📥 Интерактивный запрос прав при установке</h3>
+        <p>Когда пользователь устанавливает модуль с директивой <code># proxy:</code> через <code>.install</code> или <code>.ghinstall</code>:</p>
+        <ol class="dev-styled-list">
+          <li>Бот определяет запрос прокси и отображает инлайн-диалог:<br>
+          <code>🛡️ Разрешить модулю доступ к прокси ядра?</code><br>
+          С кнопками: <code>[🌐 Разрешить]</code> / <code>[🚫 Без прокси]</code>.</li>
+          <li>В чатах без инлайн-режима доступны текстовые команды подтверждения:<br>
+          <code>.allowproxy &lt;id&gt;</code> (или <code>.proxyyes &lt;id&gt;</code>) — разрешить доступ.<br>
+          <code>.denyproxy &lt;id&gt;</code> (или <code>.proxyno &lt;id&gt;</code>) — отказать в доступе.</li>
+          <li>
+            <b>Флаги командной строки для автоматической установки:</b>
+            <ul class="dev-bullet-list" style="margin-top: 8px;">
+              <li><code>-p</code> или <code>--proxy</code> — сразу разрешить прокси без лишних вопросов:<br>
+              <code>.ghinstall author/repo/gemini.py -p</code><br>
+              <code>.install -p</code> (в ответ на файл)</li>
+              <li><code>-np</code> или <code>--no-proxy</code> — сразу отклонить использование прокси.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <h3>🎮 Управление прокси и пул пользовательских серверов (.proxy)</h3>
+        <p>Пользователи могут в любой момент просматривать и переключать маршрутизацию для любых модулей:</p>
+
+        <div class="dev-table-wrapper">
+          <table class="dev-table">
+            <thead>
+              <tr>
+                <th>Команда</th>
+                <th>Описание действия</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>.proxy</code> / <code>.proxymods</code></td>
+                <td>Интерактивное меню со статусом системного прокси, списком серверов, кнопками переключения маршрутов и пингом.</td>
+              </tr>
+              <tr>
+                <td><code>.proxy add &lt;алиас&gt; &lt;url&gt; [название]</code></td>
+                <td>Добавить свой независимый прокси в пул (с автоматической проверкой подключения и пинга).</td>
+              </tr>
+              <tr>
+                <td><code>.proxy del &lt;алиас&gt;</code></td>
+                <td>Удалить пользовательский прокси из пула.</td>
+              </tr>
+              <tr>
+                <td><code>.proxy ping [алиас | url]</code></td>
+                <td>Проверить время отклика (пинг в миллисекундах) и выходной IP-адрес прокси-сервера.</td>
+              </tr>
+              <tr>
+                <td><code>.proxy route &lt;модуль&gt; &lt;алиас | core | off&gt;</code></td>
+                <td>Назначить конкретный прокси выбранному модулю.</td>
+              </tr>
+              <tr>
+                <td><code>.proxy on &lt;модуль&gt;</code> / <code>.proxy off &lt;модуль&gt;</code></td>
+                <td>Быстрое включение или отключение системного прокси для указанного модуля.</td>
+              </tr>
+              <tr>
+                <td><code>.proxy list</code></td>
+                <td>Подробный список всех настроенных прокси и привязанных к ним модулей.</td>
+              </tr>
+              <tr>
+                <td><code>.proxy set &lt;url&gt;</code> / <code>.proxy clear</code></td>
+                <td>Настройка глобального прокси ядра (поддерживаются <code>http://</code>, <code>https://</code>, <code>socks5://</code>, <code>socks4://</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>💻 Примеры написания кода модуля</h3>
+
+        <h4>Пример 1: Асинхронные запросы с aiohttp</h4>
+        <p>Пишите абсолютно стандартный код <code>aiohttp.ClientSession</code> — ядро сделает всё остальное прозрачно:</p>
+
+        <div class="dev-code-block">
+          <div class="dev-code-header">
+            <span class="code-badge">python (aiohttp + proxy)</span>
+            <button class="dev-copy-btn">Скопировать</button>
+          </div>
+          <pre><code><span class="cmt"># requires: aiohttp</span>
+<span class="cmt"># proxy: optional</span>
+<span class="kw">from</span> registry <span class="kw">import</span> register_cmd, set_module_meta
+<span class="kw">import</span> aiohttp
+
+set_module_meta(<span class="str">"AI Assistant"</span>, <span class="str">"Пример работы с внешним API через прокси"</span>)
+
+<span class="dec">@register_cmd</span>(<span class="str">"ai"</span>, desc=<span class="str">"Запрос к внешнему ИИ"</span>)
+<span class="kw">async def</span> <span class="fn">ai_cmd</span>(client, event, args):
+    <span class="kw">if not</span> args:
+        <span class="kw">return await</span> event.edit(<span class="str">"❌ Укажите запрос: `.ai Привет!`"</span>)
     
-    <span class="kw">await</span> send_inline(
-        client=client,
-        chat_id=event.chat_id,
-        text=<span class="str">"🌟 **Интерактивное меню плагина**\nВыберите действие:"</span>,
-        buttons=buttons,
-        reply_to=event.reply_to_msg_id
-    )
-    <span class="kw">await</span> event.delete()
-
-<span class="dec">@register_callback</span>(<span class="str">"mymod_btn1"</span>)
-<span class="kw">async def</span> <span class="fn">on_btn1</span>(event, data):
-    <span class="kw">await</span> event.answer(<span class="str">"Нажата кнопка 1!"</span>, alert=<span class="kw">True</span>)
-
-<span class="dec">@register_callback</span>(<span class="str">"mymod_close"</span>)
-<span class="kw">async def</span> <span class="fn">on_close</span>(event, data):
-    <span class="kw">await</span> event.delete()</code></pre>
+    <span class="kw">await</span> event.edit(<span class="str">"🧠 Думаю..."</span>)
+    
+    <span class="cmt"># Никаких кастомных коннекторов! Ядро само направит запрос через назначенный прокси</span>
+    <span class="kw">async with</span> aiohttp.ClientSession() <span class="kw">as</span> session:
+        <span class="kw">async with</span> session.post(
+            <span class="str">"https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent"</span>,
+            json={<span class="str">"contents"</span>: [{<span class="str">"parts"</span>: [{<span class="str">"text"</span>: args}]}]}
+        ) <span class="kw">as</span> resp:
+            data = <span class="kw">await</span> resp.json()
+            <span class="cmt"># Обработка ответа...</span>
+            <span class="kw">await</span> event.edit(<span class="str">f"🤖 Ответ: {data}"</span>)</code></pre>
         </div>
 
-        <div class="dev-callout dev-callout-warning">
-          <div class="callout-title">⚠️ Защита от MessageNotModifiedError</div>
-          <p>При редактировании инлайн-сообщения (<code>await event.edit(...)</code>) всегда оборачивайте вызов в <code>try...except errors.MessageNotModifiedError: await event.answer()</code>, если содержимое сообщения может не измениться.</p>
+        <h4>Пример 2: Синхронные запросы с requests</h4>
+        <div class="dev-code-block">
+          <div class="dev-code-header">
+            <span class="code-badge">python (requests + proxy)</span>
+            <button class="dev-copy-btn">Скопировать</button>
+          </div>
+          <pre><code><span class="cmt"># requires: requests</span>
+<span class="cmt"># proxy: optional</span>
+<span class="kw">from</span> registry <span class="kw">import</span> register_cmd
+<span class="kw">import</span> requests
+
+<span class="dec">@register_cmd</span>(<span class="str">"myip"</span>, desc=<span class="str">"Проверить текущий IP модуля"</span>)
+<span class="kw">async def</span> <span class="fn">myip_cmd</span>(client, event, args):
+    <span class="cmt"># Если для модуля назначен прокси, запрос вернет IP адрес назначенного прокси-сервера!</span>
+    resp = requests.get(<span class="str">"https://api.ipify.org?format=json"</span>, timeout=<span class="num">10</span>)
+    ip = resp.json().get(<span class="str">"ip"</span>)
+    <span class="kw">await</span> event.edit(<span class="str">f"🌐 IP модуля: `{ip}`"</span>)</code></pre>
         </div>
+
+        <h3>🔧 Программный API реестра (registry.py)</h3>
+        <p>Если вашему модулю нужно явно узнать статус прокси или получить его адрес в коде:</p>
+
+        <div class="dev-code-block">
+          <div class="dev-code-header">
+            <span class="code-badge">python</span>
+            <button class="dev-copy-btn">Скопировать</button>
+          </div>
+          <pre><code><span class="kw">from</span> registry <span class="kw">import</span> (
+    is_module_proxy_enabled,
+    get_module_proxy_route,
+    get_module_effective_proxy_url,
+    get_core_proxy_url,
+    get_user_proxies,
+    check_proxy_ping
+)
+
+<span class="cmt"># Проверка, включен ли прокси для текущего модуля</span>
+<span class="kw">if</span> is_module_proxy_enabled(__name__):
+    print(<span class="str">"Прокси активен для этого модуля"</span>)
+
+<span class="cmt"># Получение назначенного маршрута ('off', 'core' или алиас прокси)</span>
+route = get_module_proxy_route(__name__)
+
+<span class="cmt"># Получение фактического URL прокси, через который идет этот модуль (или None)</span>
+proxy_url = get_module_effective_proxy_url(__name__)
+
+<span class="cmt"># Проверка пинга прокси (асинхронная функция)</span>
+<span class="cmt"># res = await check_proxy_ping("socks5://1.2.3.4:1080")</span>
+<span class="cmt"># print(res)  # {"ok": True, "ping_ms": 45.2, "ip": "1.2.3.4", ...}</span></code></pre>
+        </div>
+
+        <h3>🔒 Режим хостинга (--host) и полная изоляция</h3>
+        <p>Система спроектирована с учетом максимальной безопасности и отказоустойчивости на хостингах:</p>
+        <ul class="dev-bullet-list">
+          <li><b>Защита ядра от падений:</b> Пользовательские прокси применяются <b>только к скачанным модулям</b> (<code>modules/</code>). Сессия юзербота в Telegram (Telethon) и системные модули (<code>system_modules/</code>) <b>никогда не используют пользовательские прокси</b>. Даже если пользователь введет «мертвый» или ошибочный прокси — юзербот не упадет, не отключится от Telegram и продолжит стабильно работать. Ошибку сетевого таймаута получит исключительно тот модуль, которому был назначен неработающий прокси.</li>
+          <li><b>Защита шлюза хоста:</b> Системный прокси ядра (<code>core_proxy</code>) защищен от перезаписи (команды <code>.proxy set</code> и <code>.proxy clear</code> заблокированы).</li>
+          <li><b>Свобода для пользователей хостинга:</b> Пользователь хостинга может добавлять любое количество собственных серверов (<code>.proxy add</code>) и распределять их по своим модулям (например, немецкий прокси для Gemini, нидерландский для Spotify, прямой выход для остальных).</li>
+        </ul>
       </section>
 
-      <!-- Раздел 7: Фоновые таски -->
+      <!-- Раздел 6: Фоновые задачи -->
       <section id="background" class="dev-section">
-        <h2>7. Фоновые процессы (@register_bg)</h2>
-        <p>Используются для авто-статусов, чекеров и таймеров. Запускаются асинхронно параллельно ядру.</p>
+        <h2>6. Фоновые задачи (@register_bg)</h2>
+        <p>
+          Фоновые задачи (Background Tasks) загружаются при старте юзербота и крутятся параллельно основному процессу. 
+          Отлично подходят для авто-смены био, таймеров, чекеров и автофарма.
+        </p>
+        <p>Используйте декоратор <code>@register_bg()</code>. Функция принимает только аргумент <code>client</code>.</p>
 
         <div class="dev-code-block">
           <div class="dev-code-header">
             <span class="code-badge">python (Background loop)</span>
-            <button class="dev-copy-btn" data-copy="import asyncio
-from registry import register_bg
-
-@register_bg()
-async def my_background_task(client):
-    while True:
-        try:
-            # Ваша фоновая логика здесь
-            pass
-        except Exception as e:
-            print(f&quot;[MyMod BG Error]: {e}&quot;)
-        
-        # ОБЯЗАТЕЛЬНО: асинхронный сон! Никаких time.sleep()!
-        await asyncio.sleep(60)">Скопировать</button>
+            <button class="dev-copy-btn">Скопировать</button>
           </div>
           <pre><code><span class="kw">import</span> asyncio
-<span class="kw">from</span> registry <span class="kw">import</span> register_bg
+<span class="kw">from</span> registry <span class="kw">import</span> set_module_meta, register_bg  
 
-<span class="dec">@register_bg</span>()
-<span class="kw">async def</span> <span class="fn">my_background_task</span>(client):
-    <span class="kw">while True</span>:
-        <span class="kw">try</span>:
-            <span class="cmt"># Ваша фоновая логика здесь</span>
-            <span class="kw">pass</span>
-        <span class="kw">except</span> Exception <span class="kw">as</span> e:
-            print(<span class="str">f"[MyMod BG Error]: {e}"</span>)
-        
-        <span class="cmt"># ОБЯЗАТЕЛЬНО: асинхронный сон! Никаких time.sleep()!</span>
+set_module_meta(<span class="str">"Авто-Статус"</span>, <span class="str">"Фоновый процесс"</span>)
+
+<span class="dec">@register_bg</span>()  
+<span class="kw">async def</span> <span class="fn">auto_bio_loop</span>(client):  
+    print(<span class="str">"[Авто-Статус] Цикл запущен!"</span>)  
+      
+    <span class="kw">while True</span>:  
+        <span class="kw">try</span>:  
+            <span class="cmt"># Ваша фоновая логика</span>
+            <span class="kw">pass</span>  
+        <span class="kw">except</span> Exception <span class="kw">as</span> e:  
+            print(<span class="str">f"Ошибка в фоне: {e}"</span>)  
+              
+        <span class="cmt"># ОБЯЗАТЕЛЬНО: асинхронный сон, чтобы не "повесить" бота!</span>
         <span class="kw">await</span> asyncio.sleep(<span class="num">60</span>)</code></pre>
         </div>
       </section>
 
-      <!-- Раздел 8: Конфигурации -->
+      <!-- Раздел 7: Система конфигураций -->
       <section id="config" class="dev-section">
-        <h2>8. Система Global_config и команда .cfg</h2>
-        <p>Позволяет сохранять настройки модуля в единый <code>Global_config.json</code> и управлять ими через команду <code>.cfg set</code>.</p>
+        <h2>7. Система конфигураций (Global_config)</h2>
+        <p>
+          Юзербот использует единый файл <code>Global_config.json</code>, управляемый системной командой <code>.cfg</code> (или <code>.config</code>). 
+          Чтобы модуль работал с конфигом, используйте функции <code>init_config</code>, <code>get_config</code>, <code>set_config</code>, <code>delete_config</code> из <code>registry</code>.
+        </p>
+
+        <h3>Инициализация параметров (в начале файла)</h3>
+        <p>
+          Рекомендуется использовать <code>__name__</code> как идентификатор модуля. Ядро <b>автоматически канонизирует</b> любые варианты вызова 
+          (<code>__name__</code>, <code>modules.my_mod</code>, <code>my_mod.py</code>, <code>system_modules.my_mod</code>), исключая появление дубликатов в конфиге:
+        </p>
 
         <div class="dev-code-block">
           <div class="dev-code-header">
-            <span class="code-badge">python (Config API)</span>
-            <button class="dev-copy-btn" data-copy="from registry import init_config, get_config, set_config
-
-# Инициализация дефолтов в начале файла
-init_config(__name__, {
-    &quot;delay&quot;: 5,
-    &quot;reply_text&quot;: &quot;Привет!&quot;,
-    &quot;auto_delete&quot;: True
-})
-
-@register_cmd(&quot;checkcfg&quot;, desc=&quot;Проверить значение конфига&quot;)
-async def check_cfg_cmd(client, event, args):
-    delay = get_config(__name__, &quot;delay&quot;, 5)
-    text = get_config(__name__, &quot;reply_text&quot;, &quot;Default&quot;)
-    await event.edit(f&quot;Задержка: {delay} сек, Текст: {text}&quot;)">Скопировать</button>
+            <span class="code-badge">python (init_config)</span>
+            <button class="dev-copy-btn">Скопировать</button>
           </div>
-          <pre><code><span class="kw">from</span> registry <span class="kw">import</span> init_config, get_config, set_config
+          <pre><code><span class="kw">from</span> registry <span class="kw">import</span> init_config, get_config, set_config, delete_config
 
-<span class="cmt"># Инициализация дефолтов в начале файла</span>
-init_config(__name__, {
-    <span class="str">"delay"</span>: <span class="num">5</span>,
-    <span class="str">"reply_text"</span>: <span class="str">"Привет!"</span>,
-    <span class="str">"auto_delete"</span>: <span class="kw">True</span>
-})
-
-<span class="dec">@register_cmd</span>(<span class="str">"checkcfg"</span>, desc=<span class="str">"Проверить значение конфига"</span>)
-<span class="kw">async def</span> <span class="fn">check_cfg_cmd</span>(client, event, args):
-    delay = get_config(__name__, <span class="str">"delay"</span>, <span class="num">5</span>)
-    text = get_config(__name__, <span class="str">"reply_text"</span>, <span class="str">"Default"</span>)
-    <span class="kw">await</span> event.edit(<span class="str">f"Задержка: {delay} сек, Текст: {text}"</span>)</code></pre>
+<span class="cmt"># Устанавливаем дефолтные значения.</span>
+<span class="cmt"># Они запишутся в Global_config.json только если их там еще нет.</span>
+init_config(__name__, {  
+    <span class="str">"enabled"</span>: <span class="kw">True</span>,       <span class="cmt"># bool (в .cfg появится кнопка переключения в 1 клик)</span>
+    <span class="str">"delay"</span>: <span class="num">5</span>,            <span class="cmt"># int (в .cfg появятся кнопки шага ±1, ±5, ±10)</span>
+    <span class="str">"speed"</span>: <span class="num">1.5</span>,          <span class="cmt"># float (в .cfg появятся кнопки шага ±0.1, ±0.5)</span>
+    <span class="str">"prefix"</span>: <span class="str">"✨"</span>,        <span class="cmt"># str (текстовый параметр)</span>
+    <span class="str">"blacklist"</span>: []        <span class="cmt"># list (список)</span>
+})</code></pre>
         </div>
+
+        <h3>Использование в командах</h3>
+        <div class="dev-code-block">
+          <div class="dev-code-header">
+            <span class="code-badge">python</span>
+            <button class="dev-copy-btn">Скопировать</button>
+          </div>
+          <pre><code><span class="dec">@register_cmd</span>(<span class="str">"check"</span>, desc=<span class="str">"Проверить конфиг"</span>)  
+<span class="kw">async def</span> <span class="fn">check_cfg</span>(client, event, args):  
+    <span class="cmt"># Чтение значения из конфига</span>
+    is_on = get_config(__name__, <span class="str">"enabled"</span>, default=<span class="kw">True</span>)  
+    delay = get_config(__name__, <span class="str">"delay"</span>, default=<span class="num">5</span>)  
+      
+    <span class="cmt"># Запись значения программно (сразу сохраняет в Global_config.json)</span>
+    set_config(__name__, <span class="str">"delay"</span>, delay + <span class="num">1</span>)  
+      
+    <span class="cmt"># Удаление отдельного ключа или всей секции модуля</span>
+    <span class="cmt"># delete_config(__name__, "old_key")  # Удалит только один параметр</span>
+    <span class="cmt"># delete_config(__name__)             # Сбросит все настройки модуля</span>
+      
+    <span class="kw">await</span> event.edit(<span class="str">f"Статус: {is_on}, Задержка: {delay}"</span>)</code></pre>
+        </div>
+
+        <h3>🛡 Автоматическая канонизация и защита от дубликатов</h3>
+        <p>В ядре реализована надежная система канонизации имен (<code>normalize_module_name</code>):</p>
+        <ul class="dev-bullet-list">
+          <li>Независимо от того, как разработчик или пользователь обращается к модулю (<code>modules.compliments</code>, <code>compliments</code>, <code>compliments.py</code>, <code>system_modules.update</code>, <code>module_update</code>), ядро всегда преобразует имя к единому стандартному идентификатору.</li>
+          <li>При загрузке <code>Global_config.json</code> ядро <b>автоматически очищает и объединяет любые устаревшие дубликаты</b>, сохраняя актуальные пользовательские значения.</li>
+          <li>В <code>Global_config.json</code> гарантированно хранится ровно одна секция для каждого модуля.</li>
+        </ul>
+
+        <h3>🎮 Интеграция с Инлайн-Менеджером (.cfg / .config)</h3>
+        <p>Все параметры, зарегистрированные через <code>init_config</code>, автоматически попадают в интерактивный инлайн-интерфейс:</p>
+        <ol class="dev-styled-list">
+          <li><b>Разделение на категории:</b> Главное меню разделяет модули на <b>Системные</b> (<code>system_modules/</code> или <code>system=True</code>) и <b>Пользовательские</b> (<code>modules/</code>).</li>
+          <li><b>Адаптивные элементы управления:</b>
+            <ul class="dev-bullet-list" style="margin-top: 6px;">
+              <li><code>bool</code>: Переключение <code>🟢 True</code> / <code>🔴 False</code> прямо с кнопок в 1 клик.</li>
+              <li><code>int</code> и <code>float</code>: Кнопки быстрого шага (<code>±1</code>, <code>±5</code>, <code>±10</code> или <code>±0.1</code>, <code>±0.5</code>, <code>±1.0</code>), смены знака (<code>+/-</code>) и пресетов.</li>
+              <li><code>str</code>, <code>list</code>, <code>dict</code>: Быстрая очистка и готовые команды для копирования.</li>
+            </ul>
+          </li>
+          <li><b>Текстовые команды CLI:</b> Пользователь может также менять параметры через консольные команды:
+            <ul class="dev-bullet-list" style="margin-top: 6px;">
+              <li><code>.cfg set &lt;модуль&gt; &lt;ключ&gt; &lt;значение&gt;</code> (автоматически распознает типы данных: числа, булевы, JSON и строки).</li>
+              <li><code>.cfg get &lt;модуль&gt; [ключ]</code> — просмотр текущих настроек.</li>
+              <li><code>.cfg del &lt;модуль&gt; &lt;ключ&gt;</code> — удаление параметра.</li>
+            </ul>
+          </li>
+        </ol>
       </section>
 
-      <!-- Раздел 9: Telethon Cheat Sheet -->
+      <!-- Раздел 8: Telethon -->
       <section id="telethon-ref" class="dev-section">
-        <h2>9. Шпаргалка по Telethon в обработчиках</h2>
+        <h2>8. Шпаргалка по Telethon</h2>
+        <p>Внутри команд вам доступна полная документация Telethon. Самые частые операции:</p>
+
         <div class="dev-table-wrapper">
           <table class="dev-table">
             <thead>
               <tr>
                 <th>Действие</th>
                 <th>Метод Telethon</th>
+                <th>Описание</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>Изменить текущее сообщение</td>
-                <td><code>await event.edit("Новый текст")</code></td>
+                <td><code>await event.edit("Текст")</code></td>
+                <td>Изменяет отправленное сообщение, заменяя текст вызова команды.</td>
               </tr>
               <tr>
-                <td>Удалить команду</td>
+                <td>Удалить сообщение команды</td>
                 <td><code>await event.delete()</code></td>
+                <td>Удаляет сообщение с вызовом команды.</td>
               </tr>
               <tr>
-                <td>Отправить новое сообщение следом</td>
+                <td>Отправить новое сообщение</td>
                 <td><code>await event.respond("Текст")</code></td>
+                <td>Отправляет новое сообщение в этот же чат.</td>
               </tr>
               <tr>
-                <td>Получить реплай на чужое сообщение</td>
+                <td>Получить реплай</td>
                 <td><code>reply = await event.get_reply_message()</code></td>
+                <td>Возвращает объект сообщения, на которое был сделан ответ.</td>
               </tr>
               <tr>
-                <td>Скачать медиа/файл из реплая</td>
+                <td>Скачать файл из реплая</td>
                 <td><code>path = await reply.download_media(file="downloads/")</code></td>
+                <td>Скачивает фото, видео или документ в указанную папку.</td>
               </tr>
               <tr>
-                <td>Отправить файл / фото в чат</td>
-                <td><code>await client.send_file(event.chat_id, "file.jpg", caption="...")</code></td>
+                <td>Отправить файл / фото</td>
+                <td><code>await client.send_file(event.chat_id, "photo.jpg", caption="...")</code></td>
+                <td>Отправляет локальный файл или медиа по URL с подписью.</td>
               </tr>
             </tbody>
           </table>
         </div>
+
+        <h3>Примеры работы с реплаями и медиа:</h3>
+        <div class="dev-code-block">
+          <div class="dev-code-header">
+            <span class="code-badge">python</span>
+            <button class="dev-copy-btn">Скопировать</button>
+          </div>
+          <pre><code><span class="cmt"># Реплай (Ответ на сообщение)</span>
+reply_msg = <span class="kw">await</span> event.get_reply_message()  
+<span class="kw">if not</span> reply_msg:  
+    <span class="kw">return await</span> event.edit(<span class="str">"❌ Сделай реплай на сообщение!"</span>)
+
+print(reply_msg.text)       <span class="cmt"># Текст исходного сообщения</span>
+print(reply_msg.sender_id)  <span class="cmt"># ID отправителя</span>
+
+<span class="cmt"># Скачивание файла из реплая</span>
+<span class="kw">if</span> reply_msg.file:  
+    path = <span class="kw">await</span> reply_msg.download_media(file=<span class="str">"downloads/"</span>)  
+      
+<span class="cmt"># Отправка файла в чат</span>
+<span class="kw">await</span> client.send_file(event.chat_id, <span class="str">"photo.jpg"</span>, caption=<span class="str">"Описание!"</span>)</code></pre>
+        </div>
       </section>
 
-      <!-- Раздел 10: Рестарт -->
-      <section id="restart-api" class="dev-section">
-        <h2>10. Бесшовная перезагрузка (restart_userbot)</h2>
-        <p>Если модуль изменил системные параметры ядра или скачал новые библиотеки, вызовите <code>restart_userbot</code>:</p>
+      <!-- Раздел 9: Правила и ошибки -->
+      <section id="rules" class="dev-section">
+        <h2>9. Правила и частые ошибки</h2>
+        <ol class="dev-styled-list">
+          <li>
+            🚫 <b>НИКОГДА не используйте <code>time.sleep()</code>.</b><br>
+            Это заблокирует Event Loop, и юзербот зависнет, перестав реагировать на любые команды. Используйте <b>только</b> <code>await asyncio.sleep()</code>.
+          </li>
+          <li>
+            ⚠️ <b>Перехватывайте ошибки (<code>try...except</code>).</b><br>
+            В фоновых задачах или при массовых рассылках необработанная ошибка может крашнуть отдельную таску или обработчик.
+          </li>
+          <li>
+            🎯 <b>Не фильтруйте входящие сообщения.</b><br>
+            Ядро бота (<code>event.out</code> в <code>userbot.py</code>) уже настроено так, что модули реагируют <b>только на ваши исходящие</b> сообщения. Вам не нужно проверять, кто написал команду.
+          </li>
+          <li>
+            🔌 <b>Уникальные имена команд.</b><br>
+            Команды регистрируются в плоский словарь <code>modules_repo["commands"]</code>. Если два разных модуля зарегистрируют команду <code>@register_cmd("ping")</code>, загрузится только последняя.
+          </li>
+          <li>
+            🧩 <b>Зависимости.</b><br>
+            Всегда используйте метку <code># requires: ...</code> для PIP пакетов. Это сделает ваш модуль plug-and-play для любого пользователя.
+          </li>
+          <li>
+            🌐 <b>Внешние сервисы и прокси.</b><br>
+            Если ваш модуль работает с заблокированными API (Gemini, Spotify и др.), укажите <code># proxy: optional</code> (или <code># proxy: true</code>). Не пишите собственные прокси-коннекторы или велосипеды — используйте стандартные <code>requests</code> / <code>aiohttp</code>, а ядро автоматически направит их через прокси ядра при наличии разрешения от пользователя.
+          </li>
+        </ol>
+      </section>
+
+      <!-- Раздел 10: Inline API -->
+      <section id="inline-api" class="dev-section">
+        <h2>10. Встроенный Telegram Бот ядра, Уведомления и Inline API</h2>
+        <p>
+          Telegram Бот является <b>неотъемлемой частью ядра</b> (<code>userbot.py</code> + <code>registry.py</code>), а не сторонним модулем. 
+          Он расширяет возможности юзербота, позволяя отправлять сообщения с интерактивными инлайн-кнопками в любые чаты и получать системные уведомления.
+        </p>
+
+        <h3>🤖 Архитектура и автонастройка бота</h3>
+        <p>При первом запуске юзербота ядро автоматически:</p>
+        <ol class="dev-styled-list">
+          <li>Обращается к <code>@BotFather</code> от лица вашего аккаунта.</li>
+          <li>Создает нового Telegram бота с именем <code>Имя's Assistant</code> и юзернеймом вида <code>&lt;username&gt;_ub_&lt;suffix&gt;_bot</code>.</li>
+          <li>Настраивает ему Inline-режим (<code>/setinline</code> -&gt; <code>Search</code>).</li>
+          <li>Токен и имя бота сохраняются в <code>core_conf.json</code>.</li>
+          <li><b>Инициализирующий рукопожатие-диалог:</b> Юзербот автоматически отправляет сообщение <code>/start</code> созданному боту. Это гарантирует, что бот кеширует объект владельца и может присылать личные уведомления без ошибки <code>PeerUser</code>.</li>
+          <li>При успешном запуске бот присылает красочное уведомление в ЛС владельца (с различием первого запуска и последующих).</li>
+        </ol>
+
+        <h3>🔘 Разработка модулей с Inline-кнопками</h3>
+        <p>Для отправки инлайн-кнопок от лица бота импортируйте функции <code>send_inline</code> и <code>@register_callback</code> из <code>registry.py</code>, а также <code>Button</code> и <code>errors</code> из <code>telethon</code>:</p>
 
         <div class="dev-code-block">
           <div class="dev-code-header">
             <span class="code-badge">python</span>
-            <button class="dev-copy-btn" data-copy="from registry import restart_userbot
-
-await restart_userbot(
-    client=client,
-    chat_id=event.chat_id,
-    message_id=event.id,
-    custom_text=&quot;🎉 **Модуль успешно применил настройки и перезапущен!**&quot;
-)">Скопировать</button>
+            <button class="dev-copy-btn">Скопировать</button>
           </div>
-          <pre><code><span class="kw">from</span> registry <span class="kw">import</span> restart_userbot
-
-<span class="kw">await</span> restart_userbot(
-    client=client,
-    chat_id=event.chat_id,
-    message_id=event.id,
-    custom_text=<span class="str">"🎉 **Модуль успешно применил настройки и перезапущен!**"</span>
-)</code></pre>
+          <pre><code><span class="kw">from</span> telethon <span class="kw">import</span> Button, errors
+<span class="kw">from</span> registry <span class="kw">import</span> register_cmd, set_module_meta, send_inline, register_callback</code></pre>
         </div>
-      </section>
 
-      <!-- Раздел 11: Rate Limiter -->
-      <section id="flood-limit" class="dev-section">
-        <h2>11. Защита от спамбана и Rate Limiter</h2>
+        <h4>1. Отправка инлайн-сообщения (send_inline)</h4>
+        <div class="dev-code-block">
+          <div class="dev-code-header">
+            <span class="code-badge">python</span>
+            <button class="dev-copy-btn">Скопировать</button>
+          </div>
+          <pre><code><span class="kw">await</span> send_inline(client, chat_id, text, buttons=<span class="kw">None</span>, reply_to=<span class="kw">None</span>)</code></pre>
+        </div>
         <ul class="dev-bullet-list">
-          <li><strong>0.3 секунды</strong> — минимальный интервал между параллельными вызовами команд ядра.</li>
-          <li><strong>FloodWaitError Handling</strong> — ядро перехватывает таймауты от серверов Telegram и отправляет сервисное уведомление в ЛС владельца через функцию <code>send_bot_notification()</code>.</li>
+          <li><code>client</code>: Экземпляр юзербота (<code>TelegramClient</code>).</li>
+          <li><code>chat_id</code>: ID чата для отправки (<code>event.chat_id</code>).</li>
+          <li><code>text</code>: Текст сообщения (с поддержкой Markdown).</li>
+          <li><code>buttons</code>: Список рядов кнопок (<code>[ [Button.inline(...), ...], [...] ]</code>).</li>
+          <li><code>reply_to</code>: ID сообщения для ответа (<code>event.reply_to_msg_id</code>).</li>
+        </ul>
+        <p>
+          <i>Как это работает:</i> <code>send_inline</code> кеширует текст и кнопки, отправляет инлайн-запрос боту (<code>client.inline_query</code>), 
+          получает результат и мгновенно кликает его прямо в чат от вашего лица. Исходное сообщение с командой после этого обычно удаляют (<code>await event.delete()</code>).
+        </p>
+
+        <h4>2. Обработка кликов по кнопкам (@register_callback)</h4>
+        <div class="dev-code-block">
+          <div class="dev-code-header">
+            <span class="code-badge">python</span>
+            <button class="dev-copy-btn">Скопировать</button>
+          </div>
+          <pre><code><span class="dec">@register_callback</span>(<span class="str">"prefix"</span>)
+<span class="kw">async def</span> <span class="fn">my_callback_handler</span>(event, data):
+    <span class="cmt"># event: Объект CallbackQuery.Event от Telethon</span>
+    <span class="cmt"># data: Строка callback_data кнопки (например "prefix_action_123")</span>
+    <span class="kw">pass</span></code></pre>
+        </div>
+        <p><b>Полезные методы в обработчике:</b></p>
+        <ul class="dev-bullet-list">
+          <li><code>user = await event.get_sender()</code> — узнать, кто нажал на кнопку (<code>user.id</code>, <code>user.first_name</code>).</li>
+          <li><code>await event.answer("Текст", alert=True)</code> — показать всплывающее окно (alert) или подсказку.</li>
+          <li><code>await event.edit("Новый текст", buttons=new_buttons)</code> — обновить текст и кнопки инлайн-сообщения.</li>
         </ul>
 
-        <div class="dev-code-block">
-          <div class="dev-code-header">
-            <span class="code-badge">python</span>
-            <button class="dev-copy-btn" data-copy="from registry import send_bot_notification
+        <h3>⚠️ Важные правила и Best Practices для Inline-модулей</h3>
+        <ol class="dev-styled-list">
+          <li>
+            <b>Уникальность префиксов (<code>@register_callback</code>):</b><br>
+            Роутер ядра автоматически сортирует префиксы по длине (<code>key=len, reverse=True</code>), но старайтесь делать префиксы кнопок максимально уникальными, чтобы избежать перехвата другими кнопками.<br>
+            ❌ <i>Опасно:</i> <code>@register_callback("ttt_menu")</code> и <code>@register_callback("ttt_menu_pvp")</code><br>
+            ✅ <i>Надежно:</i> <code>@register_callback("ttt_mainmenu")</code> и <code>@register_callback("ttt_pvpmode")</code>
+          </li>
+          <li>
+            <b>Передача параметров в <code>callback_data</code>:</b><br>
+            Если в <code>callback_data</code> передаются переменные (ID игры, номер страницы, индекс клетки), <b>не используйте символы <code>_</code> внутри значений ID</b> при последующем разбиении через <code>.split("_")</code>.<br>
+            ✅ Формирование кнопки: <code>Button.inline("Клетка", f"ttt_cell_{game_id}_{idx}".encode())</code> (где <code>game_id = "g1700000000"</code> без внутренних подчёркиваний).<br>
+            ✅ Безопасный парсинг:
+            <div class="dev-code-block" style="margin-top: 8px;">
+              <div class="dev-code-header">
+                <span class="code-badge">python</span>
+                <button class="dev-copy-btn">Скопировать</button>
+              </div>
+              <pre><code>payload = data.replace(<span class="str">"ttt_cell_"</span>, <span class="str">""</span>)
+game_id, idx_str = payload.rsplit(<span class="str">"_"</span>, <span class="num">1</span>)
+idx = int(idx_str)</code></pre>
+            </div>
+          </li>
+          <li>
+            <b>Защита от ошибки <code>MessageNotModifiedError</code>:</b><br>
+            Если при клике по кнопке текст и кнопки сообщения <b>не изменились</b>, Telegram API вернет ошибку <code>MessageNotModifiedError</code>.<br>
+            Всегда оборачивайте <code>event.edit</code> в блок <code>try...except</code>:
+            <div class="dev-code-block" style="margin-top: 8px;">
+              <div class="dev-code-header">
+                <span class="code-badge">python</span>
+                <button class="dev-copy-btn">Скопировать</button>
+              </div>
+              <pre><code><span class="kw">try</span>:
+    <span class="kw">await</span> event.edit(new_text, buttons=new_buttons)
+<span class="kw">except</span> errors.MessageNotModifiedError:
+    <span class="kw">await</span> event.answer()  <span class="cmt"># Закрывает анимацию загрузки кнопки без ошибки</span></code></pre>
+            </div>
+          </li>
+        </ol>
 
-# Отправит уведомление владельцу в ЛС через личного бота ядра
-await send_bot_notification(&quot;⚠️ **Событие в модуле:** Задача успешно завершена!&quot;)">Скопировать</button>
-          </div>
-          <pre><code><span class="kw">from</span> registry <span class="kw">import</span> send_bot_notification
+        <!-- Полный пример счетчика -->
+        <div id="example-counter">
+          <div id="examples"></div>
+          <h3>💡 Полный пример модуля (Интерактивный Инлайн-Счетчик)</h3>
+          <p>Готовый к установке файл <code>module_counter.py</code> с инлайн-кнопками, обработкой кликов и защитой от ошибок:</p>
 
-<span class="cmt"># Отправит уведомление владельцу в ЛС через личного бота ядра</span>
-<span class="kw">await</span> send_bot_notification(<span class="str">"⚠️ **Событие в модуле:** Задача успешно завершена!"</span>)</code></pre>
-        </div>
-      </section>
-
-      <!-- Раздел 12: Полный пример плагина -->
-      <section id="examples" class="dev-section">
-        <h2>12. Полный пример готового модуля</h2>
-        <p>Готовый к установке файл <code>module_counter.py</code> с инлайн-кнопками и обработкой кликов:</p>
-
-        <div class="dev-code-block">
-          <div class="dev-code-header">
-            <span class="code-badge">python (module_counter.py)</span>
-            <button class="dev-copy-btn" data-copy="import time
-from telethon import Button, errors
-from registry import register_cmd, set_module_meta, send_inline, register_callback
-
-set_module_meta(&quot;Счетчик&quot;, &quot;Интерактивный инлайн-счетчик с кнопками&quot;)
-
-counters = {}
-
-@register_cmd(&quot;counter&quot;, desc=&quot;Запустить инлайн-счетчик&quot;)
-async def counter_cmd(client, event, args):
-    cid = f&quot;c{int(time.time() * 1000)}&quot;
-    counters[cid] = 0
-
-    buttons = [
-        [
-            Button.inline(&quot;➖ Минус&quot;, f&quot;cnt_dec_{cid}&quot;.encode()),
-            Button.inline(&quot;➕ Плюс&quot;, f&quot;cnt_inc_{cid}&quot;.encode())
-        ],
-        [Button.inline(&quot;🔄 Сброс&quot;, f&quot;cnt_reset_{cid}&quot;.encode())]
-    ]
-
-    await send_inline(
-        client,
-        event.chat_id,
-        &quot;🔢 **Инлайн Счетчик**\n\nТекущее значение: `0`&quot;,
-        buttons=buttons,
-        reply_to=event.reply_to_msg_id
-    )
-    await event.delete()
-
-@register_callback(&quot;cnt_inc_&quot;)
-async def on_inc(event, data):
-    cid = data.replace(&quot;cnt_inc_&quot;, &quot;&quot;)
-    if cid in counters:
-        counters[cid] += 1
-        await _update_ui(event, cid)
-
-@register_callback(&quot;cnt_dec_&quot;)
-async def on_dec(event, data):
-    cid = data.replace(&quot;cnt_dec_&quot;, &quot;&quot;)
-    if cid in counters:
-        counters[cid] -= 1
-        await _update_ui(event, cid)
-
-@register_callback(&quot;cnt_reset_&quot;)
-async def on_reset(event, data):
-    cid = data.replace(&quot;cnt_reset_&quot;, &quot;&quot;)
-    if cid in counters:
-        counters[cid] = 0
-        await _update_ui(event, cid)
-
-async def _update_ui(event, cid):
-    val = counters[cid]
-    buttons = [
-        [
-            Button.inline(&quot;➖ Минус&quot;, f&quot;cnt_dec_{cid}&quot;.encode()),
-            Button.inline(&quot;➕ Плюс&quot;, f&quot;cnt_inc_{cid}&quot;.encode())
-        ],
-        [Button.inline(&quot;🔄 Сброс&quot;, f&quot;cnt_reset_{cid}&quot;.encode())]
-    ]
-    try:
-        await event.edit(f&quot;🔢 **Инлайн Счетчик**\n\nТекущее значение: `{val}`&quot;, buttons=buttons)
-    except errors.MessageNotModifiedError:
-        await event.answer()">Скопировать</button>
-          </div>
-          <pre><code><span class="kw">import</span> time
+          <div class="dev-code-block">
+            <div class="dev-code-header">
+              <span class="code-badge">python (module_counter.py)</span>
+              <button class="dev-copy-btn">Скопировать</button>
+            </div>
+            <pre><code><span class="kw">import</span> time
 <span class="kw">from</span> telethon <span class="kw">import</span> Button, errors
 <span class="kw">from</span> registry <span class="kw">import</span> register_cmd, set_module_meta, send_inline, register_callback
 
 set_module_meta(<span class="str">"Счетчик"</span>, <span class="str">"Интерактивный инлайн-счетчик с кнопками"</span>)
 
+<span class="cmt"># Хранилище счетчиков: counter_id -> int</span>
 counters = {}
 
 <span class="dec">@register_cmd</span>(<span class="str">"counter"</span>, desc=<span class="str">"Запустить инлайн-счетчик"</span>)
 <span class="kw">async def</span> <span class="fn">counter_cmd</span>(client, event, args):
+    <span class="cmt"># Создаем уникальный ID счетчика без подчёркиваний</span>
     cid = <span class="str">f"c{int(time.time() * 1000)}"</span>
     counters[cid] = <span class="num">0</span>
 
     buttons = [
         [
-            Button.inline(<span class="str">"➖ Минус"</span>, <span class="str">f"cnt_dec_{cid}"</span>.encode()),
-            Button.inline(<span class="str">"➕ Плюс"</span>, <span class="str">f"cnt_inc_{cid}"</span>.encode())
+            Button.inline(<span class="str">"➖ Уменьшить"</span>, <span class="str">f"cnt_dec_{cid}"</span>.encode()),
+            Button.inline(<span class="str">"➕ Увеличить"</span>, <span class="str">f"cnt_inc_{cid}"</span>.encode())
         ],
-        [Button.inline(<span class="str">"🔄 Сброс"</span>, <span class="str">f"cnt_reset_{cid}"</span>.encode())]
+        [Button.inline(<span class="str">"🔄 Сбросить"</span>, <span class="str">f"cnt_reset_{cid}"</span>.encode())]
     ]
 
     <span class="kw">await</span> send_inline(
@@ -614,44 +891,139 @@ counters = {}
 <span class="dec">@register_callback</span>(<span class="str">"cnt_inc_"</span>)
 <span class="kw">async def</span> <span class="fn">on_inc</span>(event, data):
     cid = data.replace(<span class="str">"cnt_inc_"</span>, <span class="str">""</span>)
-    <span class="kw">if</span> cid <span class="kw">in</span> counters:
-        counters[cid] += <span class="num">1</span>
-        <span class="kw">await</span> _update_ui(event, cid)
+    <span class="kw">if</span> cid <span class="kw">not in</span> counters:
+        <span class="kw">return await</span> event.answer(<span class="str">"⚠️ Счетчик не найден!"</span>, alert=<span class="kw">True</span>)
+    
+    counters[cid] += <span class="num">1</span>
+    <span class="kw">await</span> _update_counter(event, cid)
 
 <span class="dec">@register_callback</span>(<span class="str">"cnt_dec_"</span>)
 <span class="kw">async def</span> <span class="fn">on_dec</span>(event, data):
     cid = data.replace(<span class="str">"cnt_dec_"</span>, <span class="str">""</span>)
-    <span class="kw">if</span> cid <span class="kw">in</span> counters:
-        counters[cid] -= <span class="num">1</span>
-        <span class="kw">await</span> _update_ui(event, cid)
+    <span class="kw">if</span> cid <span class="kw">not in</span> counters:
+        <span class="kw">return await</span> event.answer(<span class="str">"⚠️ Счетчик не найден!"</span>, alert=<span class="kw">True</span>)
+    
+    counters[cid] -= <span class="num">1</span>
+    <span class="kw">await</span> _update_counter(event, cid)
 
 <span class="dec">@register_callback</span>(<span class="str">"cnt_reset_"</span>)
 <span class="kw">async def</span> <span class="fn">on_reset</span>(event, data):
     cid = data.replace(<span class="str">"cnt_reset_"</span>, <span class="str">""</span>)
-    <span class="kw">if</span> cid <span class="kw">in</span> counters:
-        counters[cid] = <span class="num">0</span>
-        <span class="kw">await</span> _update_ui(event, cid)
+    <span class="kw">if</span> cid <span class="kw">not in</span> counters:
+        <span class="kw">return await</span> event.answer(<span class="str">"⚠️ Счетчик не найден!"</span>, alert=<span class="kw">True</span>)
+    
+    counters[cid] = <span class="num">0</span>
+    <span class="kw">await</span> _update_counter(event, cid)
 
-<span class="kw">async def</span> <span class="fn">_update_ui</span>(event, cid):
+<span class="kw">async def</span> <span class="fn">_update_counter</span>(event, cid):
     val = counters[cid]
     buttons = [
         [
-            Button.inline(<span class="str">"➖ Минус"</span>, <span class="str">f"cnt_dec_{cid}"</span>.encode()),
-            Button.inline(<span class="str">"➕ Плюс"</span>, <span class="str">f"cnt_inc_{cid}"</span>.encode())
+            Button.inline(<span class="str">"➖ Уменьшить"</span>, <span class="str">f"cnt_dec_{cid}"</span>.encode()),
+            Button.inline(<span class="str">"➕ Увеличить"</span>, <span class="str">f"cnt_inc_{cid}"</span>.encode())
         ],
-        [Button.inline(<span class="str">"🔄 Сброс"</span>, <span class="str">f"cnt_reset_{cid}"</span>.encode())]
+        [Button.inline(<span class="str">"🔄 Сбросить"</span>, <span class="str">f"cnt_reset_{cid}"</span>.encode())]
     ]
     <span class="kw">try</span>:
         <span class="kw">await</span> event.edit(<span class="str">f"🔢 **Инлайн Счетчик**\n\nТекущее значение: `{val}`"</span>, buttons=buttons)
     <span class="kw">except</span> errors.MessageNotModifiedError:
         <span class="kw">await</span> event.answer()</code></pre>
+          </div>
         </div>
+      </section>
+
+      <!-- Раздел 11: Рестарт -->
+      <section id="restart-api" class="dev-section">
+        <h2>11. Система перезагрузки и сохранения контекста (restart_userbot)</h2>
+        <p>
+          Если вашему модулю требуется перезапустить юзербота (например, после обновления, изменения настроек или установки библиотек), 
+          используйте функцию <code>restart_userbot</code> из реестра:
+        </p>
+
+        <div class="dev-code-block">
+          <div class="dev-code-header">
+            <span class="code-badge">python</span>
+            <button class="dev-copy-btn">Скопировать</button>
+          </div>
+          <pre><code><span class="kw">from</span> registry <span class="kw">import</span> restart_userbot
+
+<span class="cmt"># Полная перезагрузка юзербота с сохранением контекста сообщения</span>
+<span class="kw">await</span> restart_userbot(
+    client=client,
+    chat_id=event.chat_id,
+    message_id=event.id,
+    custom_text=<span class="str">"🎉 **Модуль успешно обновлен и готов к работе!**"</span>
+)</code></pre>
+        </div>
+
+        <h3>Параметры restart_userbot:</h3>
+        <div class="dev-table-wrapper">
+          <table class="dev-table">
+            <thead>
+              <tr>
+                <th>Параметр</th>
+                <th>Тип</th>
+                <th>Описание</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>client</code></td>
+                <td><code>TelegramClient, optional</code></td>
+                <td>Экземпляр клиента юзербота для корректного отключения сессии.</td>
+              </tr>
+              <tr>
+                <td><code>chat_id</code></td>
+                <td><code>int, optional</code></td>
+                <td>ID чата, где была вызвана команда.</td>
+              </tr>
+              <tr>
+                <td><code>message_id</code></td>
+                <td><code>int, optional</code></td>
+                <td>ID сообщения, которое будет отредактировано после рестарта.</td>
+              </tr>
+              <tr>
+                <td><code>custom_text</code></td>
+                <td><code>str, optional</code></td>
+                <td>Текст, который ядро подставит после успешного запуска. Если <code>None</code>, выводится стандартное <code>✅ Успешно перезагружен! (Заняло: X.XX сек.)</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Раздел 12: Rate Limiter -->
+      <section id="flood-limit" class="dev-section">
+        <h2>12. Защита от спамбана и Rate Limiter</h2>
+        <p>В ядро и реестр встроена проактивная защита от флуда и блокировок Telegram API:</p>
+
+        <ol class="dev-styled-list">
+          <li><b>Минимальный интервал между командами (0.3 сек):</b> Предотвращает слишком частые параллельные запросы к API.</li>
+          <li>
+            <b>Перехват <code>FloodWaitError</code>:</b><br>
+            Если Telegram API возвращает задержку <code>FloodWait</code>, ядро временно блокирует выполнение новых команд на указанное время, предотвращая сброс сессии.<br>
+            Владельцу автоматически приходит сервисное уведомление через бота с таймером окончания блокировки.
+          </li>
+          <li>
+            <b>Отправка сервисных уведомлений владельцу (<code>send_bot_notification</code>):</b>
+            <div class="dev-code-block" style="margin-top: 10px;">
+              <div class="dev-code-header">
+                <span class="code-badge">python</span>
+                <button class="dev-copy-btn">Скопировать</button>
+              </div>
+              <pre><code><span class="kw">from</span> registry <span class="kw">import</span> send_bot_notification
+
+<span class="cmt"># Отправит сообщение в ЛС владельцу через встроенного Telegram-бота</span>
+<span class="kw">await</span> send_bot_notification(<span class="str">"⚠️ **Внимание:** В модуле произошло важное событие!"</span>)</code></pre>
+            </div>
+          </li>
+        </ol>
       </section>
 
       <!-- Футер документации -->
       <footer class="dev-footer">
         <div class="dev-footer-inner">
-          <p>UBTG Developer Documentation • Лицензия MIT</p>
+          <p>UBTG Developer Documentation • Документация плагинов ядра</p>
           <a href="#arch" class="dev-to-top">Наверх ↑</a>
         </div>
       </footer>
